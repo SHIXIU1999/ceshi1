@@ -4,6 +4,13 @@
 
 ---
 
+## v1.0.1 (2026-12-30)
+
+### 修复
+- **彻底隐藏 PowerShell 黑框窗口**：新增 `silent-launch.vbs` 静默启动包装，修复在 Windows 11 / Windows Terminal 默认终端环境下 `启动监控.bat` 与 `开机自启管理.bat` 会残留 `powershell.exe` 黑色窗口的问题，并在 `monitor.ps1` 中增加 Win32 `ShowWindow` 隐藏兜底。
+
+---
+
 ## v1.0.0 (2026-12-24)
 
 首个正式发布版本，纯 Windows 原生 PowerShell + .NET 零依赖实现（安装包 ~37 KB）。

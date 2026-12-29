@@ -6,6 +6,15 @@
 $ErrorActionPreference = "Stop"
 [System.Net.ServicePointManager]::SecurityProtocol = [System.Net.SecurityProtocolType]::Tls12
 
+# Hide console window cleanly via Win32 API when running in tray/widget mode
+if (-not $Once) {
+    try {
+        Add-Type -Name Win32Console -Namespace NetApiMonitor -MemberDefinition '[DllImport("kernel32.dll")] public static extern IntPtr GetConsoleWindow(); [DllImport("user32.dll")] public static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);' -ErrorAction SilentlyContinue
+        $hwnd = [NetApiMonitor.Win32Console]::GetConsoleWindow()
+        if ($hwnd -ne [IntPtr]::Zero) { [void][NetApiMonitor.Win32Console]::ShowWindow($hwnd, 0) }
+    } catch {}
+}
+
 $DataDir = Join-Path $PSScriptRoot "data"
 if (-not (Test-Path $DataDir)) { New-Item -ItemType Directory -Path $DataDir -Force | Out-Null }
 
